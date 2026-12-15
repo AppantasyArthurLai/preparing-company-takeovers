@@ -21,6 +21,9 @@
 - 寫入範圍的列數要和陣列列數一致；陣列多一列會報錯，錯誤訊息會說超出哪一列。
 - 一次寫整個分頁比逐格寫穩定，也比較好檢查。寫之前先規劃好每一列的列號，因為其他分頁的公式要引用這些列號。
 - 合併儲存格會清掉合併範圍內除左上角以外的內容，只合併原本就空白的格子。
+- 寫入看似空白的欄之前，先用 get_spreadsheet 讀 gridProperties，再用比表頭更寬的範圍讀整列。既有分頁可能有沒標題的備註欄，用表頭範圍讀取時看不到，直接寫入會蓋掉。
+- 寫入或刪除特定列之前，用 get_values 讀回並以 A 欄文字確認列號，不要從 get_spreadsheet 的 startRow 或前一次的結果心算。
+- 在 11 查核紀錄加檢查：在最後一項的「上方」用 insertDimension 插入需要的列數，再用 moveDimension 把原本的最後一項移回新列的下方。總結列的 COUNTIF 範圍會自動擴大，00 摘要對總結列的引用也會自動下移，不必手改。寫完後讀回 00 確認引用位置。
 
 ## 公式寫法
 
@@ -32,6 +35,8 @@
 - 依年度判斷挑戰或承諾：`=IF(2027<'02 假設參數'!$B$53,"挑戰","承諾")`
 - 陣列常數比對：`SUMPRODUCT(({2027,2028,2029}>=承諾年度)*(B26:D26<0))=0`
 - 查核結果統一回傳「通過」或「不通過」，總結列用 COUNTIF 計數。
+- SUMPRODUCT 裡要對整個範圍取絕對值時直接用 `ABS(範圍)`，不要用 `N()`：N() 對陣列只取第一格，查核只比到第一列。
+- 列出符合條件的多個項目：`=TEXTJOIN("、",TRUE,FILTER(項目欄,對應欄=目標))`，外面包 IFERROR 處理沒有符合的情況。
 
 ## 格式化
 
@@ -40,7 +45,7 @@
 - `repeatCell`：數字格式（`NUMBER` 搭配 `#,##0.0`，`PERCENT` 搭配 `0.0%`）、粗體、底色、自動換行（`wrapStrategy: WRAP`）、靠上對齊。
 - `mergeCells`：標題列 `MERGE_ALL`；長文字橫跨多欄用 `MERGE_ROWS`。
 - `updateDimensionProperties`：欄寬（`pixelSize`）。
-- `updateSheetProperties`：凍結表頭列（`gridProperties.frozenRowCount`）。
+- `updateSheetProperties`：凍結表頭列（`gridProperties.frozenRowCount`）。標題列已 `MERGE_ALL` 的分頁設 `frozenColumnCount` 會被拒絕（錯誤訊息：無法凍結僅包含部分合併儲存格的欄）；要凍結欄就不要合併整列標題。
 - `setDataValidation`：狀態欄、優先級欄用 `ONE_OF_LIST`。
 - `addConditionalFormatRule`：P0 標紅、「有落差」標黃、負數字變紅、「承諾」標綠。
 - `updateBorders`：任務表、清單表加框線。

@@ -1,6 +1,6 @@
 ---
 name: preparing-company-takeovers
-description: Prepares a professional manager (專業經理人) to take over, govern or turn around a named company. Researches public information, builds a self-consistent multi-tab business plan spreadsheet (Google Sheets by default) driven by one assumptions tab with live consistency checks, derives the company's first principle, and produces a due-diligence request list and board mandate terms. Use when the user asks how they would run or govern a specific company, how to make it break even within N years, wants a business plan or turnaround plan for a named company, or asks to prepare due diligence, KPI commitments or authority terms before taking a management role, even if they only name the company and a goal.
+description: Prepares a professional manager (專業經理人) to take over, govern or turn around a named company. Researches public information, builds a self-consistent multi-tab business plan spreadsheet (Google Sheets by default) driven by one assumptions tab with live consistency checks, derives the company's first principle, and produces a due-diligence request list, board mandate terms, a stakeholder map, an on-site verification plan, a first-100-day plan and a monthly cash stress test. Use when the user asks how they would run or govern a specific company, how to make it break even within N years, wants a business plan or turnaround plan for a named company, or asks to prepare due diligence, KPI commitments, authority terms, a first-100-day plan or a cash stress test before taking a management role, even if they only name the company and a goal.
 ---
 
 # 接手公司準備
@@ -40,7 +40,9 @@ description: Prepares a professional manager (專業經理人) to take over, gov
 - [ ] 接手準備 1：內部盡職調查 → 13 盡職調查清單
 - [ ] 接手準備 2：授權範圍 → 14 授權範圍
 - [ ] 接手準備 3：利害關係人 → 15 利害關係人
-- [ ] 接手準備 4 至 6：現場、前 100 天、壓力測試（目前只有骨架）
+- [ ] 接手準備 4：現場 → 16 現場觀察
+- [ ] 接手準備 5：前 100 天 → 17 前 100 天（先在 02 加預定就任日）
+- [ ] 接手準備 6：壓力測試 → 18 壓力測試與逐月現金（先在 02 加 H 區）
 ```
 
 各分頁的欄位、列結構與公式寫法見 [references/workbook-structure.md](references/workbook-structure.md)。
@@ -83,9 +85,17 @@ description: Prepares a professional manager (專業經理人) to take over, gov
 
 以角色為單位列出每一類利害關係人的利益、可能立場、影響力與立場依據，再排出接觸順序。同一類角色內部立場相反時拆成多列。立場全部標為推測，只寫角色不寫人名，會員只看去識別化的彙總資料，簽約前不接觸現任主管與員工。分頁結構與查核見 [references/stage-guides.md](references/stage-guides.md) 第 3 節。
 
-### 接手準備 4 至 6
+### 接手準備 4：現場
 
-尚未實作驗證，骨架見 [references/stage-guides.md](references/stage-guides.md)。做完一項後，把實際做法補回該檔案，並把狀態改成「已驗證」。
+從 13 的「驗證方式」挑能到現場看的項目，再補報表看不出的流程。每個觀察項目對應一個 13 項次；差距超過 10% 的項目，13 的狀態要改成「有落差」。每個 P0 都要有現場驗證，只能靠文件驗證的 P0 標為不適用並寫替代驗證。簽約前只用一般用戶身分觀察，不表明身分、不接觸現任團隊。15 留下的新問題先比對 13 再新增，並留去向表。分頁結構與查核見 [references/stage-guides.md](references/stage-guides.md) 第 4 節。
+
+### 接手準備 5：前 100 天
+
+先在 02 加「預定就任日」，把路線圖的會計季度和就任後天數接起來。行動主要承接前面分頁排在就任後的項目（09 與 12 的第一季任務、13 的 P2、15 與 16 的「就任後」項目、14 的 KPI 基準重設），再補串接行動與快速成效。階段由日期公式推算，查核檢查承接是否完整、是否如期。分頁結構與查核見 [references/stage-guides.md](references/stage-guides.md) 第 5 節。
+
+### 接手準備 6：壓力測試與逐月現金
+
+先在 02 加 H 區（季節性係數、一次性支出月份、情境幅度），本頁全部用公式。把計劃第一年拆成 12 個月，至少做七個情境，每個情境寫出損益平衡年度、最低月底現金與月份、對應的 10 風險對策與需要的過橋額度。募資延後要寫成「延到計劃第一年第 N 月入帳」，否則測不出現金低點。分頁結構與查核見 [references/stage-guides.md](references/stage-guides.md) 第 6 節。
 
 ## 建模規則
 
@@ -106,6 +116,7 @@ description: Prepares a professional manager (專業經理人) to take over, gov
 3. 突變測試：故意改一個關鍵假設（例如把某年毛利率調低），確認至少一項查核變成「不通過」、摘要文字跟著改，再改回原值。查核不會變色，代表查核本身沒用。
 4. 跨頁比對：同一件事在不同分頁的寫法（目標年度、決策門檻、獎酬權重、期限）必須一致；能寫成公式檢查的就加進 11。
 5. 修正錯字時用 batchUpdate 的 findReplace，`allSheets` 與 `includeFormulas` 都設為 true，一次改完所有分頁。
+6. 回頭核對較早寫的分頁：14 的角色結論出來後，回頭看 08、10、12 的負責單位是否用同一個職稱；期限類的文字要寫明起算點（就任、簽約或盡職調查完成），並在 11 用 SEARCH 檢查各頁一致。
 
 查核頁的檢查清單與公式範本見 [references/consistency-rules.md](references/consistency-rules.md)。
 
@@ -115,15 +126,15 @@ description: Prepares a professional manager (專業經理人) to take over, gov
 
 - update_values 會解析公式（以 `=` 開頭的字串），文字、數字、公式可以寫在同一次呼叫。
 - 新增分頁時自己指定 sheetId（0、1、2…），之後格式化才知道要指向哪一頁。
-- 查核頁總結列的位置會隨檢查項目增加而往下移；每次移動，都要同步更新摘要頁引用它的儲存格。
+- 查核頁加新項目時，在最後一項上方插列再移回，總結列的 COUNTIF 範圍與摘要頁的引用會自動跟著移；直接在總結列下方加列則要手動改這兩處。
 
 ## 交付
 
-- 回覆使用者時給試算表連結、目前的查核結果（例如「35 / 35 項通過」）、這一輪看出的重點，以及修正了哪些前後矛盾。
+- 回覆使用者時給試算表連結、目前的查核結果（例如「46 / 46 項通過」）、這一輪看出的重點，以及修正了哪些前後矛盾。
 - 為了串接而修改了既有分頁、但使用者沒有要求的地方，逐項列出。
 - 點出最大的前提假設（例如募資是否到位）與尚未驗證的推估。
 - 提議下一個階段，一次只推進一項。
 
 ## 範例
 
-完整的實作範例（虛構的智慧停車平台、16 個分頁、35 項查核）見 [references/example-parking-platform.md](references/example-parking-platform.md)。範例只用來參考結構與判斷方式，數字不可套用到其他公司。
+完整的實作範例（虛構的智慧停車平台、19 個分頁、46 項查核）見 [references/example-parking-platform.md](references/example-parking-platform.md)。範例只用來參考結構與判斷方式，數字不可套用到其他公司。
